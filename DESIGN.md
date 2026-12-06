@@ -100,40 +100,40 @@ typography:
     lineHeight: 24px
     letterSpacing: 0.02em
   body-lg:
-    fontFamily: Cinzel
-    fontSize: 16px
+    fontFamily: Playfair Display
+    fontSize: 20px
     fontWeight: '400'
-    lineHeight: 26px
+    lineHeight: 32px
     letterSpacing: 0.04em
   body-md:
-    fontFamily: Cinzel
-    fontSize: 14px
+    fontFamily: Playfair Display
+    fontSize: 18px
     fontWeight: '400'
-    lineHeight: 22px
+    lineHeight: 28px
     letterSpacing: 0.05em
   body-sm:
-    fontFamily: Cinzel
-    fontSize: 12px
+    fontFamily: Playfair Display
+    fontSize: 16px
     fontWeight: '400'
-    lineHeight: 18px
+    lineHeight: 24px
     letterSpacing: 0.05em
   label-lg:
     fontFamily: Cinzel
-    fontSize: 13px
+    fontSize: 18px
     fontWeight: '600'
-    lineHeight: 16px
+    lineHeight: 24px
     letterSpacing: 0.14em
   label-md:
     fontFamily: Cinzel
-    fontSize: 11px
+    fontSize: 16px
     fontWeight: '600'
-    lineHeight: 14px
+    lineHeight: 20px
     letterSpacing: 0.16em
   label-sm:
     fontFamily: Cinzel
-    fontSize: 10px
+    fontSize: 14px
     fontWeight: '600'
-    lineHeight: 12px
+    lineHeight: 18px
     letterSpacing: 0.18em
 spacing:
   gutter: 1.5rem
@@ -179,7 +179,8 @@ The color palette reflects natural aging, tobacco leaves, warm humidors, and pre
 Typography delivers an authoritative, high-craft editorial presence reminiscent of historic vitola bands and classic club publications:
 
 - **Headlines (`Playfair Display`):** Elegant high-contrast transitional serif offering romantic drama, artisanal sophistication, and distinct editorial cadence for vitola releases, story chapters, and tasting profiles.
-- **Body & Labels (`Cinzel`):** Derived from classical Roman inscriptional lettering with subtle proportions and open geometry, providing a timeless engraving feel.
+- **Body (`Playfair Display`):** 18px for paragraphs. Nothing on the page goes below 14px.
+- **Buttons & short labels only (`Cinzel`):** Derived from classical Roman inscriptional lettering with subtle proportions and open geometry, providing a timeless engraving feel.
 - **Letter Spacing:** Headlines utilize tight to neutral tracking to project substance, while uppercase labels and technical metadata (ring gauge, wrapper type, origin) demand deliberate uppercase tracking (`0.14em` - `0.18em`).
 
 ## Layout & Spacing

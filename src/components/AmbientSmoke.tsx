@@ -10,6 +10,8 @@ import React, { useRef, useEffect } from 'react';
  * 2. Elegante Calibration: Opacity strictly locked at 0.22 with warm cedar/amber tint.
  * 3. Interactive Breeze Physics: Smooth, GPU-accelerated parallax inertia that sways
  *    the smoke gently in response to cursor movement.
+ *    The screen blend sits on the container: its transform isolates the video, so blending
+ *    there would darken the whole page instead of only adding smoke.
  * 4. High performance: Uses hardware video decoding (H.264 FastStart, ~3.9 MB),
  *    non-blocking async stream, and automatically pauses if the user switches browser tabs.
  */
@@ -80,7 +82,7 @@ export const AmbientSmoke: React.FC = () => {
   return (
     <div 
       ref={containerRef}
-      className="fixed inset-[-4%] w-[108%] h-[108%] pointer-events-none z-30 overflow-hidden select-none will-change-transform"
+      className="fixed inset-[-4%] w-[108%] h-[108%] pointer-events-none z-30 mix-blend-screen overflow-hidden select-none will-change-transform"
       aria-hidden="true"
       style={{
         WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 65%, transparent 100%)',
@@ -94,7 +96,7 @@ export const AmbientSmoke: React.FC = () => {
         muted
         playsInline
         preload="metadata"
-        className="w-full h-full object-cover mix-blend-screen pointer-events-none"
+        className="w-full h-full object-cover pointer-events-none"
         style={{
           opacity: 0.22,
           filter: 'contrast(1.2) brightness(1.02) sepia(0.18) hue-rotate(6deg)',

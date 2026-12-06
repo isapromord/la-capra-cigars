@@ -1,130 +1,55 @@
 import React, { useState } from 'react';
 import { IMAGES } from '../data/lacapra';
 
-export const Navbar: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const LINKS = [
+  { href: '#catalogo', label: 'Cigarros' },
+  { href: '#lounge', label: 'Lounge' }
+];
 
-  const scrollTo = (id: string) => {
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export const Navbar: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-[#141312]/80 backdrop-blur-xl border-b border-[#4d4635]/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all">
-      <div className="h-20 sm:h-22 md:h-24 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex items-center justify-between">
-        
-        {/* Brand & Official Logo - Exactly 2x the original size, balanced & elegant */}
-        <a 
-          className="flex items-center gap-3.5 sm:gap-4 focus:outline-none group py-1 shrink-0 mr-4 sm:mr-8 lg:mr-10" 
-          href="#"
-        >
-          <img 
-            alt="La Capra Cigars Logo Oficial" 
-            className="h-14 sm:h-16 md:h-18 w-auto object-contain filter drop-shadow-[0_2px_14px_rgba(242,202,80,0.45)] group-hover:scale-105 transition-transform shrink-0" 
-            src={IMAGES.logoOficial} 
-          />
-          <div className="flex flex-col justify-center">
-            <span className="font-headline-sm text-lg sm:text-xl md:text-2xl text-[#f2ca50] tracking-[0.16em] uppercase font-bold group-hover:text-[#F4D06F] transition-colors leading-tight whitespace-nowrap">
-              LA CAPRA CIGARS
-            </span>
-            <span className="font-label-sm text-[9px] sm:text-[10px] text-[#d0c5af] tracking-[0.24em] uppercase whitespace-nowrap mt-0.5">
-              Humo Real Dominicano
-            </span>
-          </div>
+    <header className="fixed top-0 w-full z-50 bg-[#141312]/90 backdrop-blur-xl border-b border-[#4d4635]/30">
+      <div className="h-20 md:h-24 max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between gap-3">
+        <a className="flex items-center gap-3 md:gap-4 min-w-0" href="#">
+          <img alt="" className="h-14 md:h-18 w-auto object-contain shrink-0" src={IMAGES.logoOficial} />
+          <span className="font-headline-sm text-lg md:text-2xl text-[#f2ca50] tracking-[0.06em] md:tracking-[0.14em] uppercase font-bold whitespace-nowrap">
+            La Capra Cigars
+          </span>
         </a>
 
-        {/* Navigation Links - Single words with professional breathing room */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-10 text-xs font-semibold uppercase tracking-[0.22em] font-label-md text-[#d0c5af]">
-          <a 
-            className="hover:text-[#f2ca50] transition-colors py-1.5 relative hover:border-b-2 hover:border-[#f2ca50] whitespace-nowrap" 
-            href="#catalogo"
-            onClick={(e) => { e.preventDefault(); scrollTo('catalogo'); }}
-          >
-            VITOLAS
-          </a>
-          <a 
-            className="hover:text-[#f2ca50] transition-colors py-1.5 relative hover:border-b-2 hover:border-[#f2ca50] whitespace-nowrap" 
-            href="#lounges"
-            onClick={(e) => { e.preventDefault(); scrollTo('lounges'); }}
-          >
-            LOUNGES
-          </a>
-          <a 
-            className="hover:text-[#f2ca50] transition-colors py-1.5 relative hover:border-b-2 hover:border-[#f2ca50] whitespace-nowrap" 
-            href="#guias"
-            onClick={(e) => { e.preventDefault(); scrollTo('guias'); }}
-          >
-            GUÍAS
-          </a>
+        <nav className="hidden lg:flex items-center gap-8 font-label-md text-base font-semibold text-[#e6e1df]">
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="py-3 hover:text-[#f2ca50] transition-colors">
+              {link.label}
+            </a>
+          ))}
+          <a href="#reservar" className="btn btn-gold">Reservar mesa</a>
         </nav>
 
-        {/* Action Button CTA - Clean single line button */}
-        <div className="flex items-center gap-3 shrink-0 ml-4 lg:ml-8">
-          <a 
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] hover:from-[#F4D06F] hover:to-[#f2ca50] text-[#3c2f00] font-label-sm text-[11px] font-bold uppercase px-4 sm:px-5 py-2.5 tracking-[0.18em] shadow-lg transition-all duration-300 whitespace-nowrap" 
-            href="#lounges"
-            onClick={(e) => { e.preventDefault(); scrollTo('lounges'); }}
-          >
-            <span className="material-symbols-outlined text-sm">storefront</span>
-            <span className="hidden sm:inline">VISITAR LOUNGE</span>
-            <span className="sm:hidden">LOUNGE</span>
-          </a>
-
-          {/* Hamburger toggle for mobile / tablet screens */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#d0c5af] hover:text-[#f2ca50] border border-[#4d4635]/50 bg-[#1d1b1a]/80"
-            aria-label="Alternar menú"
-          >
-            <span className="material-symbols-outlined text-xl">
-              {mobileMenuOpen ? 'close' : 'menu'}
-            </span>
-          </button>
-        </div>
-
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="lg:hidden size-12 shrink-0 grid place-items-center text-[#f2ca50] border border-[#f2ca50]/40"
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={menuOpen}
+        >
+          <span className="material-symbols-outlined text-[28px]!">{menuOpen ? 'close' : 'menu'}</span>
+        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#181615]/95 backdrop-blur-xl border-b border-[#4d4635]/40 px-6 py-5 flex flex-col gap-3 font-label-md text-xs uppercase tracking-[0.2em] shadow-2xl">
-          <a 
-            className="py-2.5 border-b border-white/5 text-[#e6e1df] hover:text-[#f2ca50] flex justify-between items-center" 
-            href="#catalogo"
-            onClick={(e) => { e.preventDefault(); scrollTo('catalogo'); }}
-          >
-            <span>VITOLAS</span>
-            <span className="material-symbols-outlined text-sm text-[#f2ca50]">east</span>
-          </a>
-          <a 
-            className="py-2.5 border-b border-white/5 text-[#e6e1df] hover:text-[#f2ca50] flex justify-between items-center" 
-            href="#lounges"
-            onClick={(e) => { e.preventDefault(); scrollTo('lounges'); }}
-          >
-            <span>LOUNGES</span>
-            <span className="material-symbols-outlined text-sm text-[#f2ca50]">east</span>
-          </a>
-          <a 
-            className="py-2.5 border-b border-white/5 text-[#e6e1df] hover:text-[#f2ca50] flex justify-between items-center" 
-            href="#guias"
-            onClick={(e) => { e.preventDefault(); scrollTo('guias'); }}
-          >
-            <span>GUÍAS</span>
-            <span className="material-symbols-outlined text-sm text-[#f2ca50]">east</span>
-          </a>
-          <div className="pt-2">
-            <a
-              href="#lounges"
-              onClick={(e) => { e.preventDefault(); scrollTo('lounges'); }}
-              className="w-full py-2.5 bg-[#f2ca50] text-[#3c2f00] text-center font-bold tracking-[0.18em] flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-sm">storefront</span>
-              <span>VISITAR LOUNGE</span>
+      {menuOpen && (
+        <nav
+          className="lg:hidden bg-[#181615] border-t border-[#4d4635]/40 px-4 md:px-8 pt-2 pb-6 flex flex-col font-label-md text-lg"
+          onClick={() => setMenuOpen(false)}
+        >
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="py-4 border-b border-white/10">
+              {link.label}
             </a>
-          </div>
-        </div>
+          ))}
+          <a href="#reservar" className="btn btn-gold mt-5">Reservar mesa</a>
+        </nav>
       )}
     </header>
   );

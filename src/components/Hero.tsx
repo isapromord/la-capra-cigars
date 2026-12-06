@@ -1,39 +1,40 @@
 import React from 'react';
 
+// Portrait cut for phones and tablets, landscape cut for wide screens
+const cut = window.matchMedia('(min-width: 1024px)').matches ? 'desktop' : 'mobile';
+
 export const Hero: React.FC<{ autoplay: boolean }> = ({ autoplay }) => (
-  <section className="relative w-full overflow-hidden pt-8 pb-10 md:py-16 lg:py-20">
-    <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[750px] h-[550px] bg-[#f2ca50]/10 rounded-full blur-[160px] pointer-events-none"></div>
+  <section className="relative w-full overflow-hidden min-h-[max(34rem,calc(100svh-5rem))] md:min-h-[max(34rem,calc(100svh-6rem))] flex items-end lg:items-center">
+    {/* The poster is the video's first frame, so there is no jump when it starts */}
+    <video
+      className="absolute inset-0 w-full h-full object-cover object-top lg:object-right"
+      poster={`/images/hero-${cut}.webp`}
+      src={autoplay ? `/hero-${cut}.mp4` : undefined}
+      autoPlay={autoplay}
+      loop
+      muted
+      playsInline
+      aria-label="Cigarros La Capra"
+    />
+    <div className="absolute inset-0 bg-linear-to-t from-[#141312] from-12% via-[#141312]/85 via-32% to-transparent to-55% lg:bg-linear-to-r lg:from-[#141312]/80 lg:from-5% lg:via-[#141312]/60 lg:via-38% lg:to-62%" />
+    <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-[#141312] to-transparent" />
 
-    <div className="max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12 relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 md:gap-12 items-center">
-      <div className="lg:col-span-7">
-        <h1 className="font-headline-xl text-[2.625rem] lg:text-7xl leading-[1.08] tracking-[-0.02em]">
-          La Capra Oficial
-          <span className="block italic text-[#f2ca50]">
-            Hecho a mano, <span className="inline-block">para gente real</span>
-          </span>
-        </h1>
+    <div className="relative w-full max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12 pb-8 lg:pb-0">
+      <h1 className="font-headline-xl text-[2.625rem] md:text-6xl lg:text-7xl leading-[1.08] tracking-[-0.02em]">
+        La Capra Oficial
+        <span className="block italic text-[#f2ca50] lg:max-w-[9em]">
+          Hecho a mano, <span className="inline-block">para gente real</span>
+        </span>
+      </h1>
 
-        <p className="text-xl lg:text-2xl text-[#e0d6c2] leading-relaxed max-w-[26ch] lg:max-w-[32ch] mt-5">
-          Del Valle del Cibao, República Dominicana.
-        </p>
+      <p className="text-lg md:text-xl lg:text-2xl text-[#e6e1df] leading-normal mt-3 lg:mt-6">
+        Del Valle del Cibao, República Dominicana.
+      </p>
 
-        <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 mt-7">
-          <a className="btn btn-gold" href="#catalogo">Ver colección</a>
-          <a className="btn btn-outline" href="#reservar">Reservar mesa</a>
-        </div>
+      <div className="grid grid-cols-2 sm:flex gap-3 mt-5 lg:mt-8 max-sm:[&>.btn]:px-2">
+        <a className="btn btn-gold" href="#catalogo">Ver colección</a>
+        <a className="btn btn-outline" href="#reservar">Reservar mesa</a>
       </div>
-
-      {/* The poster is the video's first frame, so there is no jump when it starts */}
-      <video
-        className="lg:col-span-5 w-full aspect-[4/5] max-w-[480px] mx-auto object-cover bg-[#0f0e0d] border border-[#4d4635]/40 shadow-2xl"
-        poster="/images/hero-poster.webp"
-        src={autoplay ? '/hero.mp4' : undefined}
-        autoPlay={autoplay}
-        loop
-        muted
-        playsInline
-        aria-label="Cigarros La Capra"
-      />
     </div>
   </section>
 );

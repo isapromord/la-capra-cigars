@@ -33,7 +33,7 @@ export const Hero: React.FC<{ autoplay: boolean }> = ({ autoplay }) => (
 
       <div className="grid grid-cols-2 sm:flex gap-3 mt-5 lg:mt-8 max-sm:[&>.btn]:px-2">
         <a className="btn btn-gold" href="#catalogo">Ver colección</a>
-        <a className="btn btn-outline" href="#reservar">Reservar mesa</a>
+        <a className="btn btn-outline" href="#reservar">Agendar Visita</a>
       </div>
     </div>
   </section>

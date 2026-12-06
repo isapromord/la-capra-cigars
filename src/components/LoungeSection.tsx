@@ -11,7 +11,7 @@ export const LoungeSection: React.FC = () => {
 
   const handleReservation = (e: React.FormEvent) => {
     e.preventDefault();
-    sendToWhatsApp('Reserva de mesa', [
+    sendToWhatsApp('Solicitud de visita', [
       ['Nombre', nombre],
       ['Teléfono', telefono],
       ['Fecha', fecha.split('-').reverse().join('/')],
@@ -98,7 +98,7 @@ export const LoungeSection: React.FC = () => {
                   </select>
                 </label>
               </div>
-              <button className="btn btn-gold w-full mt-2" type="submit">Reservar por WhatsApp</button>
+              <button className="btn btn-gold w-full mt-2" type="submit">Agendar por WhatsApp</button>
             </form>
           )}
         </div>

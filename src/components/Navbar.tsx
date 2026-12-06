@@ -25,7 +25,7 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <a href="#reservar" className="btn btn-gold">Reservar mesa</a>
+          <a href="#reservar" className="btn btn-gold">Agendar Visita</a>
         </nav>
 
         <button
@@ -48,7 +48,7 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <a href="#reservar" className="btn btn-gold mt-5">Reservar mesa</a>
+          <a href="#reservar" className="btn btn-gold mt-5">Agendar Visita</a>
         </nav>
       )}
     </header>

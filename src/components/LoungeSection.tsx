@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CIUDADES_LOUNGE } from '../data/lacapra';
+import { sendToWhatsApp } from '../lib/whatsapp';
 
 interface LoungeSectionProps {
   onShowToast: (msg: string) => void;
@@ -9,15 +10,23 @@ export const LoungeSection: React.FC<LoungeSectionProps> = ({ onShowToast }) => 
   const [selectedCity, setSelectedCity] = useState('santo-domingo');
   const [reservationName, setReservationName] = useState('');
   const [reservationPhone, setReservationPhone] = useState('');
-  const [reservationDate, setReservationDate] = useState('2026-10-15');
+  const [reservationDate, setReservationDate] = useState('');
   const [reservationTime, setReservationTime] = useState('19:30 hrs — Turno Principal');
   const [reservationRoom, setReservationRoom] = useState('Salón Principal & Sala de Cata');
   const [reservationConfirmed, setReservationConfirmed] = useState(false);
 
   const handleReservation = (e: React.FormEvent) => {
     e.preventDefault();
+    sendToWhatsApp('Reserva de mesa de cata', [
+      ['Nombre', reservationName],
+      ['Teléfono', reservationPhone],
+      ['Ciudad', CIUDADES_LOUNGE.find((c) => c.id === selectedCity)?.nombre ?? ''],
+      ['Fecha', reservationDate],
+      ['Turno', reservationTime],
+      ['Sala', reservationRoom],
+    ]);
     setReservationConfirmed(true);
-    onShowToast(`Reserva confirmada para ${reservationName || 'Don Aficionado'} en Humo Real (${reservationDate} a las ${reservationTime}).`);
+    onShowToast('Toque enviar en WhatsApp para completar su reserva.');
   };
 
   return (
@@ -178,15 +187,15 @@ export const LoungeSection: React.FC<LoungeSectionProps> = ({ onShowToast }) => 
                 {reservationConfirmed ? (
                   <div className="mt-6 p-6 bg-[#0f0e0d] border border-[#f2ca50]/40 text-center space-y-3 font-cinzel">
                     <span className="material-symbols-outlined text-3xl text-[#f2ca50]">check_circle</span>
-                    <h5 className="text-base text-[#e6e1df] font-bold">¡Reserva de Mesa Confirmada!</h5>
+                    <h5 className="text-base text-[#e6e1df] font-bold">Falta un paso: envíe el mensaje</h5>
                     <p className="text-xs text-[#d0c5af]">
-                      Su mesa ha sido asignada para el {reservationDate} ({reservationTime}) en {reservationRoom}. Nuestro Sommelier de guardia le esperará.
+                      Toque enviar en WhatsApp para solicitar su mesa del {reservationDate} ({reservationTime}) en {reservationRoom}. Le confirmaremos por ese chat.
                     </p>
                     <button
                       onClick={() => setReservationConfirmed(false)}
                       className="text-[10px] uppercase tracking-wider text-[#f2ca50] underline pt-2 block mx-auto"
                     >
-                      Hacer otra reserva
+                      Volver al formulario
                     </button>
                   </div>
                 ) : (
@@ -228,6 +237,7 @@ export const LoungeSection: React.FC<LoungeSectionProps> = ({ onShowToast }) => 
                           className="w-full bg-[#0f0e0d] text-[#e6e1df] px-3 py-2.5 text-xs border border-[#4d4635]/40 focus:outline-none focus:border-[#f2ca50] text-[#d0c5af] transition-colors" 
                           required 
                           type="date" 
+                          min={new Date().toLocaleDateString('en-CA')}
                           value={reservationDate}
                           onChange={(e) => setReservationDate(e.target.value)}
                         />
@@ -270,11 +280,11 @@ export const LoungeSection: React.FC<LoungeSectionProps> = ({ onShowToast }) => 
                       type="submit"
                     >
                       <span className="material-symbols-outlined text-sm">check_circle</span>
-                      <span>Confirmar Mesa con Sommelier</span>
+                      <span>Solicitar Mesa por WhatsApp</span>
                     </button>
                     
                     <p className="text-center font-label-sm text-[9px] text-[#d0c5af]/70 uppercase tracking-widest mt-1">
-                      Confirmación inmediata vía Concierge Desk
+                      Le confirmaremos su mesa por WhatsApp
                     </p>
                   </form>
                 )}

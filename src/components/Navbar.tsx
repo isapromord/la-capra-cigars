@@ -59,13 +59,6 @@ export const Navbar: React.FC = () => {
           >
             GUÍAS
           </a>
-          <a 
-            className="hover:text-[#f2ca50] transition-colors py-1.5 relative hover:border-b-2 hover:border-[#f2ca50] whitespace-nowrap" 
-            href="#club"
-            onClick={(e) => { e.preventDefault(); scrollTo('club'); }}
-          >
-            MEMBRESÍA
-          </a>
         </nav>
 
         {/* Action Button CTA - Clean single line button */}
@@ -119,14 +112,6 @@ export const Navbar: React.FC = () => {
             onClick={(e) => { e.preventDefault(); scrollTo('guias'); }}
           >
             <span>GUÍAS</span>
-            <span className="material-symbols-outlined text-sm text-[#f2ca50]">east</span>
-          </a>
-          <a 
-            className="py-2.5 border-b border-white/5 text-[#e6e1df] hover:text-[#f2ca50] flex justify-between items-center" 
-            href="#club"
-            onClick={(e) => { e.preventDefault(); scrollTo('club'); }}
-          >
-            <span>MEMBRESÍA</span>
             <span className="material-symbols-outlined text-sm text-[#f2ca50]">east</span>
           </a>
           <div className="pt-2">

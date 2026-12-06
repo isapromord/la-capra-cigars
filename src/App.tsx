@@ -6,7 +6,6 @@ import { Marquee } from './components/Marquee';
 import { CatalogoVitolas } from './components/CatalogoVitolas';
 import { LoungeSection } from './components/LoungeSection';
 import { GuiasAficionado } from './components/GuiasAficionado';
-import { ClubMembresia } from './components/ClubMembresia';
 import { Footer } from './components/Footer';
 import { AsignacionModal } from './components/AsignacionModal';
 import { AmbientSmoke } from './components/AmbientSmoke';
@@ -22,9 +21,9 @@ export default function App() {
     }, 3800);
   };
 
-  const handleConfirmAllocation = (vitola: VitolaItem, count: number, name: string) => {
+  const handleConfirmAllocation = () => {
     setSelectedVitolaForAllocation(null);
-    showToast(`Asignación reservada con éxito: ${count} cofre(s) de ${vitola.name} para ${name || 'Don Connoisseur'}.`);
+    showToast('Toque enviar en WhatsApp para completar su solicitud.');
   };
 
   return (
@@ -56,17 +55,10 @@ export default function App() {
 
         {/* GUÍAS DEL AFICIONADO */}
         <GuiasAficionado />
-
-        {/* CÍRCULO PRIVADO & CLUB DE ASIGNACIÓN */}
-        <ClubMembresia 
-          onShowToast={showToast}
-        />
       </main>
 
       {/* FOOTER INTEGRAL */}
-      <Footer 
-        onShowToast={showToast}
-      />
+      <Footer />
 
       {/* Asignación Modal */}
       <AsignacionModal

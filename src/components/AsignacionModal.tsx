@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { VitolaItem } from '../data/lacapra';
+import { sendToWhatsApp } from '../lib/whatsapp';
 
 interface AsignacionModalProps {
   vitola: VitolaItem | null;
   onClose: () => void;
-  onConfirm: (vitola: VitolaItem, count: number, name: string) => void;
+  onConfirm: () => void;
 }
 
 export const AsignacionModal: React.FC<AsignacionModalProps> = ({
@@ -23,7 +24,16 @@ export const AsignacionModal: React.FC<AsignacionModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onConfirm(vitola, cantidad, nombre);
+    sendToWhatsApp('Solicitud de asignación', [
+      ['Vitola', vitola.name],
+      ['Presentación', formato === 'caja' ? 'Cofre de Cedro (20 Puros)' : 'Selección de 5 Puros Sueltos'],
+      ['Cantidad', cantidad],
+      ['Nombre', nombre],
+      ['Correo', email],
+      ['Teléfono', telefono],
+      ['Entrega', ciudad === 'Envio' ? 'Envío a residencia' : `Retiro en ${ciudad}`],
+    ]);
+    onConfirm();
   };
 
   return (
@@ -159,7 +169,7 @@ export const AsignacionModal: React.FC<AsignacionModalProps> = ({
               type="submit"
               className="flex-1 py-2.5 bg-[#f2ca50] hover:bg-[#F4D06F] text-[#3c2f00] font-label-sm text-xs uppercase font-bold tracking-wider"
             >
-              Confirmar Asignación
+              Pedir por WhatsApp
             </button>
           </div>
         </form>

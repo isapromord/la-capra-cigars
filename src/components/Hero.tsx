@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Portrait cut for phones and tablets, landscape cut for wide screens
-const cut = window.matchMedia('(min-width: 1024px)').matches ? 'desktop' : 'mobile';
+const cut = typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches ? 'desktop' : 'mobile';
 
 export const Hero: React.FC<{ autoplay: boolean }> = ({ autoplay }) => (
   <section className="relative w-full overflow-hidden min-h-[max(34rem,calc(100svh-5rem))] md:min-h-[max(34rem,calc(100svh-6rem))] flex items-end lg:items-center">

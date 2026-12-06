@@ -8,7 +8,8 @@ import { Footer } from './components/Footer';
 import { AsignacionModal } from './components/AsignacionModal';
 import { AmbientSmoke } from './components/AmbientSmoke';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// No window while the build prerenders the page (see vite.config.ts): leave motion out there
+const reducedMotion = typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function App() {
   const [selectedVitola, setSelectedVitola] = useState<VitolaItem | null>(null);

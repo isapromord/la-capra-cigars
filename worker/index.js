@@ -6,7 +6,7 @@ export default {
     const asset = await env.ASSETS.fetch(request);
     const headers = new Headers(asset.headers);
 
-    // A missing video falls back to index.html: pass that through untouched.
+    // A missing video gets the 404 page: pass that through untouched.
     if (!headers.get('Content-Type')?.startsWith('video/')) return asset;
     headers.set('Accept-Ranges', 'bytes');
 

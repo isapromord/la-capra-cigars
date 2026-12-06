@@ -48,7 +48,7 @@ export const LoungeSection: React.FC = () => {
             className="mt-5 w-full h-64 md:h-80 lg:h-auto lg:flex-1 lg:min-h-80 border border-[#4d4635]/40 invert-[.9] hue-rotate-180"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
-            title="Mapa de La Capra Cigars"
+            title="Mapa de La Capra Oficial"
           />
           <a className="link self-start py-3 text-lg" href={LOUNGE.mapa} target="_blank" rel="noopener">
             Cómo llegar

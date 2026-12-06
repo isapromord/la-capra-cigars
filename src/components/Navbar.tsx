@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { IMAGES } from '../data/lacapra';
 
 const LINKS = [
-  { href: '#catalogo', label: 'Cigarros' },
+  { href: '#catalogo', label: 'Colección' },
   { href: '#lounge', label: 'Lounge' }
 ];
 
@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
         <a className="flex items-center gap-3 md:gap-4 min-w-0" href="#">
           <img alt="" className="h-14 md:h-18 w-auto object-contain shrink-0" src={IMAGES.logoOficial} />
           <span className="font-headline-sm text-lg md:text-2xl text-[#f2ca50] tracking-[0.06em] md:tracking-[0.14em] uppercase font-bold whitespace-nowrap">
-            La Capra Cigars
+            La Capra Oficial
           </span>
         </a>
 

@@ -7,18 +7,18 @@ export const Hero: React.FC<{ autoplay: boolean }> = ({ autoplay }) => (
     <div className="max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12 relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 md:gap-12 items-center">
       <div className="lg:col-span-7">
         <h1 className="font-headline-xl text-[2.625rem] lg:text-7xl leading-[1.08] tracking-[-0.02em]">
-          La Capra Cigars
+          La Capra Oficial
           <span className="block italic text-[#f2ca50]">
-            Humo Real, <span className="inline-block">para gente real</span>
+            Hecho a mano, <span className="inline-block">para gente real</span>
           </span>
         </h1>
 
         <p className="text-xl lg:text-2xl text-[#e0d6c2] leading-relaxed max-w-[26ch] lg:max-w-[32ch] mt-5">
-          Cigarros dominicanos hechos a mano en el Valle del Cibao.
+          Del Valle del Cibao, República Dominicana.
         </p>
 
         <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 mt-7">
-          <a className="btn btn-gold" href="#catalogo">Ver cigarros</a>
+          <a className="btn btn-gold" href="#catalogo">Ver colección</a>
           <a className="btn btn-outline" href="#reservar">Reservar mesa</a>
         </div>
       </div>

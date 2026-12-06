@@ -8,7 +8,7 @@ interface CatalogoVitolasProps {
 export const CatalogoVitolas: React.FC<CatalogoVitolasProps> = ({ onSelectVitola }) => (
   <section className="w-full py-12 md:py-20" id="catalogo">
     <div className="max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12">
-      <h2 className="font-headline-lg text-4xl lg:text-5xl mb-7 md:mb-10">Nuestros cigarros</h2>
+      <h2 className="font-headline-lg text-4xl lg:text-5xl mb-7 md:mb-10">Nuestra Colección</h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         {VITOLAS_LIST.map((vitola) => (

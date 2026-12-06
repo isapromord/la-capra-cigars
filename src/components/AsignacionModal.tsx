@@ -23,8 +23,8 @@ export const AsignacionModal: React.FC<AsignacionModalProps> = ({ vitola, onClos
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    sendToWhatsApp('Pedido de cigarros', [
-      ['Cigarro', vitola.name],
+    sendToWhatsApp('Pedido', [
+      ['Producto', vitola.name],
       ['Presentación', formato],
       ['Cantidad', cantidad],
       ['Nombre', nombre],

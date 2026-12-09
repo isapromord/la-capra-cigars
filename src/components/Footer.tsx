@@ -22,7 +22,7 @@ export const Footer: React.FC = () => (
         <p>© {new Date().getFullYear()} La Capra Oficial</p>
         <p>
           Diseño web:{' '}
-          <a href="https://isapromord.github.io/isapromord.com/?ref=lacapra" target="_blank" rel="noopener" className="link inline-block py-2">
+          <a href="https://isapromord.com/?ref=lacapra" target="_blank" rel="noopener" className="link inline-block py-2">
             ISAPromoRD
           </a>
         </p>

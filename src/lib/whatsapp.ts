@@ -5,6 +5,11 @@ const chatUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encod
 /** Plain contact link, with a greeting already written. */
 export const WHATSAPP_URL = chatUrl('Hola, vengo de la página de La Capra Oficial y quiero más información.');
 
+/** Pre-filled WhatsApp link for the December 2027 5th Anniversary launch list. */
+export const ONE_MILLION_WHATSAPP_URL = chatUrl(
+  'Hola, quiero recibir aviso del lanzamiento de La Capra One Million — 5th Anniversary Edition (diciembre 2027).'
+);
+
 /** Opens a WhatsApp chat with La Capra, with the form details already written. */
 export function sendToWhatsApp(title: string, fields: [label: string, value: string | number][]) {
   const text = [`*${title}*`, '', ...fields.map(([label, value]) => `${label}: ${value}`)].join('\n');

@@ -3,7 +3,8 @@ import { VitolaItem } from './data/lacapra';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CatalogoVitolas } from './components/CatalogoVitolas';
-import { LoungeSection } from './components/LoungeSection';
+import { AniversarioSection } from './components/AniversarioSection';
+import { ContactoSection } from './components/ContactoSection';
 import { Footer } from './components/Footer';
 import { AsignacionModal } from './components/AsignacionModal';
 import { AmbientSmoke } from './components/AmbientSmoke';
@@ -12,11 +13,11 @@ import { AmbientSmoke } from './components/AmbientSmoke';
 const reducedMotion = typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function App() {
-  const [selectedVitola, setSelectedVitola] = useState<VitolaItem | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<{ vitola: VitolaItem; denominacion: string } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const handleOrderSent = () => {
-    setSelectedVitola(null);
+    setSelectedOrder(null);
     setToastMessage('Toque enviar en WhatsApp para completar su pedido.');
     setTimeout(() => setToastMessage(null), 5000);
   };
@@ -27,18 +28,22 @@ export default function App() {
 
       <Navbar />
 
-      <main className="w-full pt-20 md:pt-24 flex-1 relative z-10">
+      <main className="w-full flex-1 relative z-10">
         <Hero autoplay={!reducedMotion} />
-        <CatalogoVitolas onSelectVitola={setSelectedVitola} />
-        <LoungeSection />
+        <CatalogoVitolas
+          onSelectVitola={(vitola, denominacion) => setSelectedOrder({ vitola, denominacion })}
+        />
+        <AniversarioSection />
+        <ContactoSection />
       </main>
 
       <Footer />
 
-      {selectedVitola && (
+      {selectedOrder && (
         <AsignacionModal
-          vitola={selectedVitola}
-          onClose={() => setSelectedVitola(null)}
+          vitola={selectedOrder.vitola}
+          initialDenominacion={selectedOrder.denominacion}
+          onClose={() => setSelectedOrder(null)}
           onConfirm={handleOrderSent}
         />
       )}
